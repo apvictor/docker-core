@@ -1,0 +1,28 @@
+services:
+  ping-tech-api:
+    image: ntec/node:1.0
+    container_name: ping-tech-api
+    working_dir: /app
+    volumes:
+      - ./apps/ping-tech/api:/app
+      - ./apps/ping-tech/certs:/certs
+    ports:
+      - "3002:3002"
+    command: sh -c "npm i && npm run dev"
+    env_file:
+      - ./apps/ping-tech/api/.env
+    restart: unless-stopped
+
+  ping-tech-web:
+    image: ntec/node:1.0
+    container_name: ping-tech-web
+    working_dir: /app
+    volumes:
+      - ./apps/ping-tech/web:/app
+      - ./apps/ping-tech/certs:/certs
+    ports:
+      - "9002:9002"
+    command: sh -c "npm i && npm run dev"
+    env_file:
+      - ./apps/ping-tech/web/.env
+    restart: unless-stopped
